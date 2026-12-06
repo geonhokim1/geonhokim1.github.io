@@ -3,8 +3,6 @@
 
 export const site = {
   name: 'Geonho Kim',
-  nameKo: '김건호',
-  affiliation: 'Computer Science and Engineering, UNIST',
   dept: 'Computer Science and Engineering',
   school: { label: 'UNIST', href: 'https://www.unist.ac.kr' },
   lab: { label: 'CoCoLab', href: 'https://sites.google.com/view/unist-cocolab' },
@@ -28,6 +26,10 @@ export const site = {
 
   // Put an EXIF-stripped photo at public/profile.jpg, then set this to '/profile.jpg'.
   photo: '/profile.jpg' as string | null,
+
+  // Image shown when the link is shared (KakaoTalk, Slack, LinkedIn, ...).
+  // '/og.png' is a text card without a photo. Use '/profile.jpg' to show your photo instead.
+  ogImage: '/og.png',
 };
 
 export const about =

@@ -12,7 +12,7 @@ npm run build    # output in dist/
 
 ## Updating content
 
-**News** — add a file to `src/content/news/`, e.g. `2026-03-phd-start.md`:
+**News**: add a file to `src/content/news/`, e.g. `2026-03-phd-start.md`:
 
 ```md
 ---
@@ -21,19 +21,19 @@ date: 2026-03-01
 Started the integrated M.S./Ph.D. program at UNIST.
 ```
 
-**Projects** — add a file to `src/content/projects/`:
+**Projects**: add a file to `src/content/projects/`:
 
 ```md
 ---
 title: Project Title
 affiliation: Lab or program, Institution
-period: Mar. 2026 – Present
+period: Mar. 2026 to Present
 start: 2026-03-01          # sort key, newest first
 awards: Optional award line
 links:                     # optional
   - label: Paper
     href: https://example.com
-draft: true                # optional — hides it from the site
+draft: true                # optional, hides it from the site
 ---
 One-paragraph description (Markdown).
 ```
@@ -44,7 +44,7 @@ Profile, research interests, honors and education are in `src/data/site.ts`.
 
 - Photo: strip EXIF, save as `public/profile.jpg`, set `photo: '/profile.jpg'` in `src/data/site.ts`.
 - CV: clean PDF metadata, save as `public/cv.pdf`, set `cv: '/cv.pdf'`.
-- Keep originals (CV source, notes) in `private/` — it is git-ignored.
+- Keep originals (CV source, notes, photo) in `private/`. It is git-ignored.
 
 ## Deploy
 
