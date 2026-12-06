@@ -37,7 +37,7 @@ const ym = (d: Date) =>
         <p class="sub small">{site.role} <a href={site.lab.href}>{site.lab.label}</a> <span class="nowrap">{site.roleSince}</span><br />{site.status} <span class="nowrap">{site.statusWhen}</span></p>
         <p class="links">
           <span>{site.emailDisplay}</span>
-          <a href={site.github}>GitHub</a>
+          {site.github && <a href={site.github}>GitHub</a>}
           {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
           {site.cv && <a href={site.cv}>CV (PDF)</a>}
         </p>

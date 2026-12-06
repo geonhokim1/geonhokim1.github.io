@@ -13,11 +13,12 @@ export const site = {
   status: 'Incoming Integrated M.S./Ph.D. Student, CSE, UNIST',
   statusWhen: '(Mar. 2027)',
   description:
-    'Geonho Kim, CSE undergraduate at UNIST and research intern at CoCoLab, interested in serving systems for LLMs and agentic AI and in neural network architectures.',
+    'Geonho Kim, CSE undergraduate at UNIST and research intern at CoCoLab, interested in serving systems for LLMs and agentic AI and in efficient neural network architectures.',
 
   // Shown as text on purpose (no mailto link) to keep it out of simple scrapers.
   emailDisplay: 'rlarjsgh02 [at] unist.ac.kr',
-  github: 'https://github.com/geonhokim1',
+  // Set to 'https://github.com/geonhokim1' to show the GitHub link.
+  github: null as string | null,
 
   // Set to your LinkedIn profile URL to show the link, e.g. 'https://www.linkedin.com/in/...'
   linkedin: 'https://www.linkedin.com/in/geonhokim/' as string | null,
@@ -30,11 +31,11 @@ export const site = {
 };
 
 export const about =
-  'I am an undergraduate student in Computer Science and Engineering at UNIST and a research intern at CoCoLab (Computer Architecture and Co-design Research Group), and will begin the integrated M.S./Ph.D. program at UNIST in March 2027. My research interests lie in serving systems for LLMs and agentic AI, and in neural network architectures. I have worked across the stack, from FPGA acceleration of GNN inference to deep learning models for vision and scientific imaging.';
+  'I am an undergraduate student in Computer Science and Engineering at UNIST and a research intern at CoCoLab (Computer Architecture and Co-design Research Group), and will begin the integrated M.S./Ph.D. program at UNIST in March 2027. My research interests lie in serving systems for LLMs and agentic AI, and in efficient neural network architectures.';
 
 export const interests = [
   'Serving Systems for LLM and Agentic AI',
-  'Neural Network Architectures',
+  'Efficient Neural Network Architectures',
 ];
 
 export const honors = [
