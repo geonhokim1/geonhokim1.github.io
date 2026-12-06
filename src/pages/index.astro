@@ -1,0 +1,220 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { site, about, interests, honors, education } from '../data/site';
+
+const news = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const newsItems = await Promise.all(
+  news.map(async (entry) => ({ entry, ...(await render(entry)) })),
+);
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf());
+const projectItems = await Promise.all(
+  projects.map(async (entry) => ({ entry, ...(await render(entry)) })),
+);
+
+const ym = (d: Date) =>
+  `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+---
+<Base>
+  <main>
+    <header class="profile">
+      {site.photo ? (
+        <img class="photo" src={site.photo} alt={`Photo of ${site.name}`} width="132" height="132" />
+      ) : (
+        <div class="photo photo--placeholder" role="img" aria-label="Profile photo placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg>
+        </div>
+      )}
+      <div class="id">
+        <h1>{site.name}</h1>
+        <p>{site.affiliation}</p>
+        <p class="sub small">{site.role} <span class="nowrap">{site.roleSince}</span><br />{site.status} <span class="nowrap">{site.statusWhen}</span></p>
+        <p class="links">
+          <span>{site.emailDisplay}</span>
+          <a href={site.github}>GitHub</a>
+          {site.cv && <a href={site.cv}>CV (PDF)</a>}
+        </p>
+      </div>
+    </header>
+
+    <Section title="About" id="about">
+      <p>{about}</p>
+    </Section>
+
+    <Section title="Research Interests" id="interests">
+      <ul class="list">
+        {interests.map((i) => <li>{i}</li>)}
+      </ul>
+    </Section>
+
+    <Section title="News" id="news">
+      <ul class="list">
+        {newsItems.map(({ entry, Content }) => (
+          <li class="row">
+            <time class="sub" datetime={entry.data.date.toISOString().slice(0, 7)}>{ym(entry.data.date)}</time>
+            <div class="md"><Content /></div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section title="Research & Projects" id="projects">
+      <div class="projects">
+        {projectItems.map(({ entry, Content }) => (
+          <article>
+            <h3>{entry.data.title}</h3>
+            <p class="sub small meta"><span>{entry.data.affiliation}</span><span class="nowrap">{entry.data.period}</span></p>
+            <div class="md"><Content /></div>
+            {entry.data.awards && <p class="sub small">{entry.data.awards}</p>}
+            {entry.data.links.length > 0 && (
+              <p class="small project-links">
+                {entry.data.links.map((l) => <a href={l.href}>{l.label}</a>)}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section title="Honors" id="honors">
+      <ul class="list">
+        {honors.map((h) => (
+          <li class="row">
+            <span class="sub">{h.date}</span>
+            <span><strong>{h.title}</strong>, {h.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section title="Education" id="education">
+      <ul class="list edu">
+        {education.map((e) => (
+          <li>
+            <p><strong>{e.degree}</strong>, {e.school}</p>
+            <p class="sub small nowrap">{e.period}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <footer class="sub">© {new Date().getFullYear()} {site.name}</footer>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 32px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .photo {
+    width: 132px;
+    height: 132px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    object-fit: cover;
+  }
+  .photo--placeholder {
+    background: var(--ph);
+    color: var(--ph-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .id {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .small { font-size: 15px; line-height: 1.6; }
+  .links {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 4px;
+    font-size: 15px;
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .row time, .row > .sub { font-variant-numeric: tabular-nums; }
+  .md :global(p) { margin: 0; }
+  .md :global(p + p) { margin-top: 0.75em; }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  strong { font-weight: 600; }
+  .meta { display: flex; flex-direction: column; }
+  .nowrap { white-space: nowrap; }
+  .row > :first-child { white-space: nowrap; }
+  .edu { gap: 18px; }
+  .edu li { display: flex; flex-direction: column; gap: 2px; }
+
+  footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    main { padding: 40px 24px 64px; gap: 48px; }
+    .profile { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .photo { width: 96px; height: 96px; }
+    h1 { font-size: 30px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>

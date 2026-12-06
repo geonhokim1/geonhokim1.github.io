@@ -1,0 +1,35 @@
+# ── Private: never commit ────────────────────────────────
+# Originals (CV source files, notes, drafts) live in private/
+private/
+notes/
+*.private.*
+
+# Original CV files (only the cleaned public PDF goes in public/cv.pdf)
+CV_original*
+cv_original*
+*-original.pdf
+*.docx
+*.pages
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# ── Build & dependencies ─────────────────────────────────
+node_modules/
+dist/
+.astro/
+
+# ── Logs ─────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── OS / editor ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
