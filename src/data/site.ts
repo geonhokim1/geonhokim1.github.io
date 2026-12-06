@@ -5,7 +5,10 @@ export const site = {
   name: 'Geonho Kim',
   nameKo: '김건호',
   affiliation: 'Computer Science and Engineering, UNIST',
-  role: 'Undergraduate Research Intern at CoCoLab',
+  dept: 'Computer Science and Engineering',
+  school: { label: 'UNIST', href: 'https://www.unist.ac.kr' },
+  lab: { label: 'CoCoLab', href: 'https://sites.google.com/view/unist-cocolab' },
+  role: 'Undergraduate Research Intern at',
   roleSince: '(since Dec. 2025)',
   status: 'Incoming Integrated M.S./Ph.D. Student, CSE, UNIST',
   statusWhen: '(Mar. 2027)',
@@ -15,6 +18,9 @@ export const site = {
   // Shown as text on purpose (no mailto link) to keep it out of simple scrapers.
   emailDisplay: 'rlarjsgh02 [at] unist.ac.kr',
   github: 'https://github.com/geonhokim1',
+
+  // Set to your LinkedIn profile URL to show the link, e.g. 'https://www.linkedin.com/in/...'
+  linkedin: 'https://www.linkedin.com/in/geonhokim/' as string | null,
 
   // Put a cleaned public PDF at public/cv.pdf, then set this to '/cv.pdf'.
   cv: null as string | null,

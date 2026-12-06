@@ -21,6 +21,7 @@ const projects = defineCollection({
     affiliation: z.string(),          // e.g. "UIRP, UNIST"
     period: z.string(),               // shown as-is, e.g. "Mar. 2025 to Sep. 2025"
     start: z.coerce.date(),           // used for sorting (newest first)
+    context: z.string().optional(),   // e.g. funding program or collaborators
     awards: z.string().optional(),
     links: z
       .array(z.object({ label: z.string(), href: z.string().url() }))

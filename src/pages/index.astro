@@ -33,11 +33,12 @@ const ym = (d: Date) =>
       )}
       <div class="id">
         <h1>{site.name}</h1>
-        <p>{site.affiliation}</p>
-        <p class="sub small">{site.role} <span class="nowrap">{site.roleSince}</span><br />{site.status} <span class="nowrap">{site.statusWhen}</span></p>
+        <p>{site.dept}, <a href={site.school.href}>{site.school.label}</a></p>
+        <p class="sub small">{site.role} <a href={site.lab.href}>{site.lab.label}</a> <span class="nowrap">{site.roleSince}</span><br />{site.status} <span class="nowrap">{site.statusWhen}</span></p>
         <p class="links">
           <span>{site.emailDisplay}</span>
           <a href={site.github}>GitHub</a>
+          {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
           {site.cv && <a href={site.cv}>CV (PDF)</a>}
         </p>
       </div>
@@ -69,7 +70,7 @@ const ym = (d: Date) =>
         {projectItems.map(({ entry, Content }) => (
           <article>
             <h3>{entry.data.title}</h3>
-            <p class="sub small meta"><span>{entry.data.affiliation}</span><span class="nowrap">{entry.data.period}</span></p>
+            <p class="sub small meta"><span>{entry.data.affiliation}</span>{entry.data.context && <span>{entry.data.context}</span>}<span class="nowrap">{entry.data.period}</span></p>
             <div class="md"><Content /></div>
             {entry.data.awards && <p class="sub small">{entry.data.awards}</p>}
             {entry.data.links.length > 0 && (
