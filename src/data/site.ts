@@ -27,7 +27,7 @@ export const site = {
   cv: null as string | null,
 
   // Put an EXIF-stripped photo at public/profile.jpg, then set this to '/profile.jpg'.
-  photo: null as string | null,
+  photo: '/profile.jpg' as string | null,
 };
 
 export const about =

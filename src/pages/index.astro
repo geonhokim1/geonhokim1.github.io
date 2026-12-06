@@ -16,6 +16,11 @@ const projectItems = await Promise.all(
   projects.map(async (entry) => ({ entry, ...(await render(entry)) })),
 );
 
+// Footer: build date in Korea time, e.g. "Dec. 2026" (updates on every deploy).
+const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
+const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+const lastUpdated = `${MONTHS[kst.getUTCMonth()]} ${kst.getUTCFullYear()}`;
+
 const ym = (d: Date) =>
   `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 ---
@@ -23,7 +28,7 @@ const ym = (d: Date) =>
   <main>
     <header class="profile">
       {site.photo ? (
-        <img class="photo" src={site.photo} alt={`Photo of ${site.name}`} width="132" height="132" />
+        <img class="photo" src={site.photo} alt={`Photo of ${site.name}`} width="132" height="176" />
       ) : (
         <div class="photo photo--placeholder" role="img" aria-label="Profile photo placeholder">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -105,7 +110,7 @@ const ym = (d: Date) =>
       </ul>
     </Section>
 
-    <footer class="sub">© {new Date().getFullYear()} {site.name}</footer>
+    <footer class="sub">Last updated {lastUpdated}</footer>
   </main>
 </Base>
 
@@ -126,7 +131,7 @@ const ym = (d: Date) =>
   }
   .photo {
     width: 132px;
-    height: 132px;
+    height: 176px;
     flex-shrink: 0;
     border-radius: 2px;
     object-fit: cover;
@@ -214,7 +219,7 @@ const ym = (d: Date) =>
   @media (max-width: 640px) {
     main { padding: 40px 24px 64px; gap: 48px; }
     .profile { flex-direction: column; align-items: flex-start; gap: 24px; }
-    .photo { width: 96px; height: 96px; }
+    .photo { width: 96px; height: 128px; }
     h1 { font-size: 30px; }
     .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
