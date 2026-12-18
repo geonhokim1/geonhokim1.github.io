@@ -1,11 +1,10 @@
-// Theme: follows the OS setting until the visitor picks one with the toggle.
+// Theme: follows the OS setting. The toggle switches it for the current page view only;
+// nothing is stored, so the next visit follows the OS setting again.
 (function () {
   var root = document.documentElement;
-  var KEY = 'theme';
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  } catch (e) {}
+
+  // Clear a choice saved by the earlier version of this script.
+  try { localStorage.removeItem('theme'); } catch (e) {}
 
   function current() {
     var t = root.getAttribute('data-theme');
@@ -22,9 +21,7 @@
     if (!btn) return;
     label(btn);
     btn.addEventListener('click', function () {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
+      root.setAttribute('data-theme', current() === 'dark' ? 'light' : 'dark');
       label(btn);
     });
   });
