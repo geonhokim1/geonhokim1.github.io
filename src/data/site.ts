@@ -22,7 +22,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/geonhokim/' as string | null,
 
   // Put a cleaned public PDF at public/cv.pdf, then set this to '/cv.pdf'.
-  cv: null as string | null,
+  cv: '/cv.pdf' as string | null,
 
   // Put an EXIF-stripped photo at public/profile.jpg, then set this to '/profile.jpg'.
   photo: '/profile.jpg' as string | null,
