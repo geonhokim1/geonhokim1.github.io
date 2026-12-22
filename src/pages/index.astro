@@ -341,7 +341,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .projects { display: flex; flex-direction: column; }
   .proj {
     display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) fit-content(240px);
+    grid-template-columns: 64px minmax(0, 1fr) 240px;
     gap: 24px;
     margin: 0 -16px;
     padding: 24px 16px;
@@ -376,7 +376,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     line-height: 1.5;
     color: var(--sub);
   }
-  .pmeta strong { color: var(--fg); }
+  .pmeta strong { color: var(--fg); white-space: nowrap; }
   .aff { white-space: nowrap; }
 
   /* ── Links with a growing underline ── */
