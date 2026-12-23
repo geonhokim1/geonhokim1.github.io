@@ -41,7 +41,7 @@ export const interests = [
 ];
 
 export const honors = [
-  { title: 'Minister of Trade, Industry and Energy Award', detail: '26th Korea Semiconductor Design Contest', date: 'Oct. 2025' },
+  { title: 'Minister of Trade, Industry and Resources Award', detail: '26th Korea Semiconductor Design Contest', date: 'Oct. 2025' },
   { title: 'Best Research Award', detail: 'UNIST Undergraduate Interdisciplinary Research Project (UIRP)', date: 'Oct. 2025' },
 ];
 
