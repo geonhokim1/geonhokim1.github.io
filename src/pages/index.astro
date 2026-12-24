@@ -346,10 +346,19 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     margin: 0 -16px;
     padding: 24px 16px;
     border-radius: 16px;
-    border-top: 1px solid var(--line);
     transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .proj:first-child { border-top: 0; }
+  /* Straight divider: a border-top would bend along the rounded corners. */
+  .proj + .proj { position: relative; }
+  .proj + .proj::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: var(--line);
+  }
   .proj:hover { background: var(--hover); }
   .pnum {
     font-size: 48px;
@@ -424,6 +433,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .news li::before { display: none; }
     .proj { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 -8px; padding: 20px 8px; }
+    .proj + .proj::before { left: 8px; right: 8px; }
     .pnum { font-size: 36px; }
     h3 { font-size: 19px; }
   }
