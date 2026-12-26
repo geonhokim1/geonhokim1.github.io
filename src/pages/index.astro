@@ -20,8 +20,8 @@ const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', '
 const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
 const lastUpdated = `${MONTHS[kst.getUTCMonth()]} ${kst.getUTCFullYear()}`;
 
-const ym = (d: Date) =>
-  `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+// News dates, in the same style as the rest of the page, e.g. "Dec. 2025".
+const monthYear = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Base>
@@ -92,7 +92,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         <ul class="list news">
           {newsItems.map(({ entry, Content }) => (
             <li class="row">
-              <time class="sub" datetime={entry.data.date.toISOString().slice(0, 7)}>{ym(entry.data.date)}</time>
+              <time class="sub" datetime={entry.data.date.toISOString().slice(0, 7)}>{monthYear(entry.data.date)}</time>
               <div class="md"><Content /></div>
             </li>
           ))}
@@ -110,6 +110,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
               <div class="pbody">
                 <h3>{entry.data.title}</h3>
                 <div class="md"><Content /></div>
+                {entry.data.context && <p class="sub small ctx">{entry.data.context}</p>}
                 {entry.data.awards && <p class="sub small">{entry.data.awards}</p>}
                 {entry.data.links.length > 0 && (
                   <p class="small project-links">
@@ -120,7 +121,6 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
               <p class="pmeta">
                 <strong>{entry.data.period}</strong>
                 <span class="aff">{entry.data.affiliation}</span>
-                {entry.data.context && <span>{entry.data.context}</span>}
               </p>
             </article>
           ))}
@@ -295,12 +295,11 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .sec { padding-top: 28px; }
   .sec + .sec { margin-top: 28px; border-top: 1px solid var(--line); }
   h2 {
-    margin: 0 0 18px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--sub);
+    margin: 0 0 16px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
   }
   .small { font-size: 14px; line-height: 1.6; }
   strong { font-weight: 600; }
@@ -342,7 +341,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .proj {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr) 240px;
-    gap: 24px;
+    gap: 10px 24px;
     margin: 0 -16px;
     padding: 24px 16px;
     border-radius: 16px;
@@ -368,7 +367,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     color: var(--num);
     font-variant-numeric: tabular-nums;
   }
-  .pbody { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  /* Title and dates share the first row; the text below runs the full width. */
+  .pnum { grid-area: 1 / 1; }
+  .pbody { display: contents; }
+  .pbody > * { grid-column: 2 / -1; }
+  .pbody > h3 { grid-area: 1 / 2; }
+  .pmeta { grid-area: 1 / 3; }
   h3 {
     margin: 0;
     font-size: 21px;
@@ -435,6 +439,11 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     .proj { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 -8px; padding: 20px 8px; }
     .proj + .proj::before { left: 8px; right: 8px; }
     .pnum { font-size: 36px; }
+    /* One column: number, title, text, link, dates, then the collaborators. */
+    .proj > *, .pbody > *, .pbody > h3 { grid-area: auto; }
+    .pmeta { order: 1; }
+    .pbody > .ctx { order: 2; margin-top: -4px; line-height: 1.5; }
+    h2 { font-size: 22px; }
     h3 { font-size: 19px; }
   }
 </style>
